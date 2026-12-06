@@ -1,15 +1,27 @@
 
-def validate_no_hallucination(answer, context):
+import re
 
-    answer = answer.lower()
-    context = context.lower()
 
-    # Check whether answer introduces an unsupported price
-    if "₹499" in answer and "₹499" not in context:
-        return False
+def extract_numeric_claims(text):
 
-    # Check whether answer introduces an unsupported validity
-    if "90 days" in answer and "90 days" not in context:
-        return False
+    pattern = r"\b\d+\s*(?:days?|months?|years?|GB|MB)\b"
 
-    return True
+    claims = re.findall(pattern, text, re.IGNORECASE)
+
+    return [claim.lower() for claim in claims]
+
+
+def find_unsupported_claims(answer, retrieved_context):
+
+    context = " ".join(retrieved_context).lower()
+
+    answer_claims = extract_numeric_claims(answer)
+
+    unsupported_claims = []
+
+    for claim in answer_claims:
+
+        if claim not in context:
+            unsupported_claims.append(claim)
+
+    return unsupported_claims

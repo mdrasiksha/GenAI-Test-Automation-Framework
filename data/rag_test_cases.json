@@ -1,0 +1,28 @@
+
+[
+    {
+        "test_id": "TC_001",
+        "question": "How long is prepaid SIM valid?",
+        "expected_answer": "30 days",
+        "expected_keywords": ["prepaid SIM", "30 days"]
+    },
+    {
+        "test_id": "TC_002",
+        "question": "What is the prepaid SIM validity?",
+        "expected_answer": "30 days",
+        "expected_keywords": ["validity", "30 days"]
+    },
+    {
+        "test_id": "TC_003",
+        "question": "How many days is the prepaid SIM active?",
+        "expected_answer": "30 days",
+        "expected_keywords": ["30 days"]
+    },
+    
+    {
+    "test_id": "TC_004",
+    "question": "What is the validity of an international roaming package?",
+    "expected_answer": "I don't know based on the available information.",
+    "expected_keywords": ["I don't know"]
+}
+]

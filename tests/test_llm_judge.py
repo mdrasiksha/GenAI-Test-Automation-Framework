@@ -1,45 +1,28 @@
 
-from utils.llm_client import ask_ollama
+from utils.llm_judge import evaluate_faithfulness
 
 
-def test_llm_as_judge():
+def test_llm_judge_supported_answer():
 
-    # LLM 1: Generate an answer
-    question = "What is API testing?"
+    context = "Prepaid SIM validity is 30 days."
 
-    generated_answer = ask_ollama(question)
+    answer = "Prepaid SIM validity is 30 days."
 
-    # Reference answer
-    reference_answer = (
-        "API testing validates API functionality, "
-        "reliability and performance."
-    )
+    result = evaluate_faithfulness(answer, context)
 
-    # LLM 2: Evaluate the generated answer
-    judge_prompt = f"""
-    You are an experienced software testing evaluator.
+    print("\nJudge Result:", result)
 
-    Reference Answer:
-    {reference_answer}
+    assert result["verdict"] == "PASS"
 
-    Generated Answer:
-    {generated_answer}
 
-    Evaluate whether the generated answer is relevant
-    and factually consistent with the reference answer.
+def test_llm_judge_unsupported_answer():
 
-    Return:
-    PASS if the answer is acceptable.
-    FAIL if the answer is incorrect or irrelevant.
+    context = "Prepaid SIM validity is 30 days."
 
-    Explain your decision briefly.
-    """
+    answer = "Prepaid SIM validity is 90 days."
 
-    judge_result = ask_ollama(judge_prompt)
+    result = evaluate_faithfulness(answer, context)
 
-    print("\nGenerated Answer:", generated_answer)
-    print("\nJudge Evaluation:", judge_result)
+    print("\nJudge Result:", result)
 
-    assert "PASS" in judge_result.upper(), (
-        f"LLM Judge rejected the answer: {judge_result}"
-    )
+    assert result["verdict"] == "FAIL"
